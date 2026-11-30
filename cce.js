@@ -292,7 +292,7 @@
       lead.querySelector('#cce-hero-2100').innerHTML = `${sgn(p.best_c)}<small> °C</small>`;
       lead.querySelector('#cce-hero-2100-text').innerHTML = `with ${esc(sc.label.toLowerCase())}, very likely
         ${fmt(p.low_c, 1)} to ${fmt(p.high_c, 1)} °C. Over land about <strong>${sgn(sp.land)} °C</strong>, at the sea surface about
-        <strong>${sgn(sp.sea)} °C</strong>.<span class="cce-src"> (<a href="${esc(p.source_url)}">IPCC AR6, Table SPM.1</a>; land and sea: our split, see method)</span>`;
+        <strong>${sgn(sp.sea)} °C</strong>.<span class="cce-src"> (<a href="${esc(p.source_url)}">IPCC AR6, Table SPM.1</a>; land and sea: my split, see method)</span>`;
       lead.querySelector('.cce-lead__scen').innerHTML = `<strong>${esc(sc.label)} (${esc(sc.code)}):</strong> ${esc(sc.emissions)}
         These are paths that depend on what the world does, not forecasts: the IPCC does not say which is most likely.`;
     }
@@ -348,7 +348,7 @@
         html: () => { const l = pEnd(`proj_land_${cur}`), s = pEnd(`proj_sea_${cur}`);
           const others = SSPS.filter((x) => x !== cur).map((x) => `${L(x)} ${sgn(pEnd(`proj_land_${x}`).v)} °C`).join(', ');
           return `<p><strong>Where we are heading.</strong> With <span class="cce-cur">${esc(L(cur))}</span>, land would be about
-          <strong>${sgn(l.v)} °C</strong> warmer than in 1850–1900 by 2081–2099 (range ${fmt(l.lo, 1)} to ${fmt(l.hi, 1)} °C, our estimate, see method),
+          <strong>${sgn(l.v)} °C</strong> warmer than in 1850–1900 by 2081–2099 (range ${fmt(l.lo, 1)} to ${fmt(l.hi, 1)} °C, my estimate, see method),
           the sea surface about <strong>${sgn(s.v)} °C</strong> (${fmt(s.lo, 1)} to ${fmt(s.hi, 1)} °C). The chart’s projections end in 2099;
           the figures at the top of the page are the IPCC’s for 2081–2100, so they can differ by a tenth of a degree.</p>
           <p>The thin lines show the other paths for land: ${others}. Switch the path above the chart. Which path the world
@@ -571,7 +571,7 @@
         if ((step.past || []).length) items.push(['var(--ink)', 'global, reconstructed']);
         if (step.obs) items.push(['var(--red)', 'land, measured'], ['var(--blue)', 'sea surface, measured']);
         if (step.obsGlobal) items.push(['var(--ink)', 'global, measured']);
-        if ((step.proj || []).length) items.push(['var(--muted)', `projected, ${L(cur)} (dashed; shaded: very likely range for the global line, our estimate for land and sea; dotted: other paths)`]);
+        if ((step.proj || []).length) items.push(['var(--muted)', `projected, ${L(cur)} (dashed; shaded: very likely range for the global line, my estimate for land and sea; dotted: other paths)`]);
         root.querySelector('.cce-legend').innerHTML = items.map(([c, t]) => `<span>${c ? `<i style="border-color:${c}"></i>` : ''}${esc(t)}</span>`).join('');
       }
       const kindsEl = root.querySelector('.cce-kinds');
@@ -1397,7 +1397,7 @@
     }
     root.querySelector('#cce-local-leg').innerHTML = `<span>°C compared with 1951–1980</span><span><i style="border-color:var(--red);opacity:.5"></i>each year</span>
       <span><i style="border-color:var(--red)"></i>10-year average</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>world land, 10-year average</span>`;
-    root.querySelector('#cce-local-cap').innerHTML = `Land only (air temperature over land). Our area-weighted averages of the
+    root.querySelector('#cce-local-cap').innerHTML = `Land only (air temperature over land). My area-weighted averages of the
       <a href="https://doi.org/10.5281/zenodo.20428381">Berkeley Earth High Resolution</a> 0.25° grid (April 2026, a preliminary release, not yet peer reviewed, so values may change; CC BY-NC 4.0) within
       <a href="https://www.naturalearthdata.com/">Natural Earth</a> borders; years shown only where measurements cover at least 90% of the country’s land.
       Too few measurements for: Ethiopia, Sudan, South Sudan, Somalia, Central African Republic, Solomon Islands; very small countries are left out.
@@ -1604,9 +1604,9 @@
           shaded range: ${esc(r.range_kind)}; original reference ${esc(r.native_baseline)}. <span class="cce-lic">${esc(r.licence || '')}.</span></li>`; }).join('')}</ul>
       <p><strong>Land and sea surface after ${lastObs}.</strong> The IPCC assesses future warming only as a global mean.
       It states that land will warm more than the ocean surface, likely ${fmt(ratio.low, 1)} to ${fmt(ratio.high, 1)} times more
-      (<a href="${esc(ratio.source_url)}">SPM B.2.1</a>). We split the IPCC’s global projection with its central value, ${fmt(ratio.value, 1)} (AR6 WGI Chapter 4), and land’s share of Earth’s surface, ${fmt(landShare.value * 100)}%
-      (<a href="${esc(landShare.source_url)}">USGS</a>); the shaded ranges combine the IPCC’s very likely global range with the ends of the ratio’s likely range, so they are our
-      estimate, not an IPCC range. The ratio is for air temperature over land and over the ocean; we apply it to the
+      (<a href="${esc(ratio.source_url)}">SPM B.2.1</a>). I split the IPCC’s global projection with its central value, ${fmt(ratio.value, 1)} (AR6 WGI Chapter 4), and land’s share of Earth’s surface, ${fmt(landShare.value * 100)}%
+      (<a href="${esc(landShare.source_url)}">USGS</a>); the shaded ranges combine the IPCC’s very likely global range with the ends of the ratio’s likely range, so they are my
+      estimate, not an IPCC range. The ratio is for air temperature over land and over the ocean; I apply it to the
       sea-surface (water) temperature, an approximation.
       Climate models (CMIP6) give a similar ratio but warm about a tenth more by 2100, because the IPCC narrowed their range
       with the observed warming.</p>
@@ -1618,9 +1618,9 @@
         <li><strong>Extremes at each level of warming:</strong> Li, C. &amp; Hauser, M. 2021, IPCC AR6 WGI SPM, data for Figure SPM.6 (v20210809), NERC EDS Centre
           for Environmental Data Analysis, <a href="https://doi.org/10.5285/93d1b84fbb144901809eaf67b35eb5c4">doi:10.5285/93d1b84fbb144901809eaf67b35eb5c4</a>,
           cited 22 November 2026; CC BY 4.0.</li>
-        <li><strong>Country warming:</strong> our averages of the <a href="https://doi.org/10.5281/zenodo.20428381">Berkeley Earth High Resolution</a> grid
+        <li><strong>Country warming:</strong> my averages of the <a href="https://doi.org/10.5281/zenodo.20428381">Berkeley Earth High Resolution</a> grid
           (Rohde, Hausfather &amp; Calvert 2026; <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, non-commercial use only)
-          within <a href="https://www.naturalearthdata.com/">Natural Earth</a> borders (public domain); our world-land average from the same grid matches Berkeley Earth’s
+          within <a href="https://www.naturalearthdata.com/">Natural Earth</a> borders (public domain); my world-land average from the same grid matches Berkeley Earth’s
           published land series within 0.01 °C for ${yrs10}.</li></ul>`;
 
     // ---------- go ----------

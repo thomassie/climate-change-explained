@@ -167,7 +167,7 @@
 .cce .cce-readout { font-family: var(--font-support); font-size: var(--step--1); color: var(--muted); }
 .cce .cce-graphic-tabs[hidden] { display: none; }
 
-/* Sources and method */
+/* Method and sources */
 .cce .cce-method ul { list-style: none; display: grid; gap: 0.5rem; max-width: 52rem; }
 .cce .cce-method li { font-size: 0.9375rem; color: var(--muted); }
 .cce .cce-method li strong { color: var(--ink); font-weight: 600; }

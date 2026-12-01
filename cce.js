@@ -66,7 +66,7 @@
         <p class="cce-dek">Where we come from, where we are, and where we are heading: Earth’s temperature from the last ice age to 2100.</p>
       </header>`}
       <nav class="cce-nav" id="cce-nav" aria-label="On this page">
-        <a href="#cce-lead">Warming so far and ahead</a><a href="#cce-timeline-h">24,000 years in one chart</a><a href="#cce-daily-h">Day by day</a><a href="#cce-causes-h">Why it warms</a><a href="#cce-drivers-h">What warms, what cools</a><a href="#cce-countries-h">Which countries</a><a href="#cce-impacts-h">How it shows up</a><a href="#cce-life-h">Your lifetime</a><a href="#cce-local-h">Where you live</a>${places ? `<a href="#cce-places-h">${places.length} places</a>` : ''}<a href="#cce-decide-h">What decides it</a><a href="#cce-method-h">Sources and method</a>
+        <a href="#cce-lead">Warming so far and ahead</a><a href="#cce-timeline-h">24,000 years in one chart</a><a href="#cce-daily-h">Day by day</a><a href="#cce-causes-h">Why it warms</a><a href="#cce-drivers-h">What warms, what cools</a><a href="#cce-countries-h">Which countries</a><a href="#cce-impacts-h">How it shows up</a><a href="#cce-life-h">Your lifetime</a><a href="#cce-local-h">Where you live</a>${places ? `<a href="#cce-places-h">${places.length} places</a>` : ''}<a href="#cce-decide-h">What decides it</a><a href="#cce-method-h">Method and sources</a>
       </nav>
       <section class="cce-lead" id="cce-lead" aria-labelledby="cce-lead-h">
         <h2 id="cce-lead-h">How much warmer</h2>
@@ -251,7 +251,7 @@
       <section class="cce-method" aria-labelledby="cce-method-h">
         <a class="cce-top" href="#cce-nav">↑ Top</a>
         <div class="block"><div class="block__rail">
-          <h2 id="cce-method-h">Sources and method</h2>
+          <h2 id="cce-method-h">Method and sources</h2>
         </div><div class="block__body">
           <div class="cce-method__body"></div>
         </div></div>

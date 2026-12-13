@@ -30,7 +30,7 @@
 	{"iso3":"EGY","name":"Egypt","kind":"country","year":2025,"mtco2":247.3,"tco2_pp":2.09,"cum_gtco2":7.68},
 	{"iso3":"ARE","name":"United Arab Emirates","kind":"country","year":2025,"mtco2":235.3,"tco2_pp":20.74,"cum_gtco2":5.93},
 	{"iso3":"PAK","name":"Pakistan","kind":"country","year":2025,"mtco2":211.8,"tco2_pp":0.83,"cum_gtco2":6.07},
-	{"iso3":"ESP","name":"Spain","kind":"country","year":2025,"mtco2":210.5,"tco2_pp":4.39,"cum_gtco2":15.8},
+	{"iso3":"ESP","name":"Spain","kind":"country","year":2025,"mtco2":210.5,"tco2_pp":4.4,"cum_gtco2":15.8},
 	{"iso3":"DZA","name":"Algeria","kind":"country","year":2025,"mtco2":206.6,"tco2_pp":4.36,"cum_gtco2":5.72},
 	{"iso3":"ARG","name":"Argentina","kind":"country","year":2025,"mtco2":176.2,"tco2_pp":3.84,"cum_gtco2":9.44},
 	{"iso3":"PHL","name":"Philippines","kind":"country","year":2025,"mtco2":169.2,"tco2_pp":1.45,"cum_gtco2":4.13},

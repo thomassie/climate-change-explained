@@ -415,7 +415,9 @@
         .text((l) => `${KIND[l.kind]}. ${l.note || ''} Number ${NUM.get(l.id)} in the list of landmarks below the chart.`);
       const gFuture = svg.append('rect').attr('class', 'cce-future');
       const gLm = svg.append('g'), gThr = svg.append('g').attr('class', 'cce-thr');
-      const gBands = svg.append('g'), gLines = svg.append('g'), gNow = svg.append('g').attr('class', 'cce-now');
+      // bands and lines stop at the plot's edges: a range wider than the y axis must not run over the tick labels
+      const clip = svg.append('clipPath').attr('id', 'cce-chart-clip').append('rect');
+      const gBands = svg.append('g').attr('clip-path', 'url(#cce-chart-clip)'), gLines = svg.append('g').attr('clip-path', 'url(#cce-chart-clip)'), gNow = svg.append('g').attr('class', 'cce-now');
       const gEnd = svg.append('g');
       const gx = svg.append('g').attr('class', 'cce-axis'), gy = svg.append('g').attr('class', 'cce-axis');
       const zero = svg.append('line').attr('class', 'cce-zero');
@@ -429,6 +431,7 @@
         M = { t: narrow ? 50 : 66, r: narrow ? 74 : 112, b: 26, l: narrow ? 30 : 40 };
         svg.attr('viewBox', `0 0 ${W} ${H}`);
         x.range([M.l, W - M.r]); y.range([H - M.b, M.t]);
+        clip.attr('x', M.l).attr('y', M.t).attr('width', Math.max(0, W - M.r - M.l + 2)).attr('height', Math.max(0, H - M.b - M.t));
       }
       const line = (k) => d3.line().defined((r) => r[k] != null).x((r) => x(r.y)).y((r) => y(r[k]));
       const area = d3.area().x((r) => x(r.y)).y0((r) => y(r.lo)).y1((r) => y(r.hi));
@@ -451,12 +454,20 @@
         if (span > 3000) {
           const a = d3.ticks(Math.max(0, NOW - x1), NOW - x0, narrow ? 4 : 6).filter((t) => t > 0);
           ticks = a.map((t) => NOW - t);
-          label = (v) => (narrow ? `${fmt((NOW - v) / 1000)}k yrs ago` : `${fmt(NOW - v)} years ago`);
+          // the unit once, on the last tick (there is room to its right): repeated on every tick the labels ran into each other
+          const last = Math.max(...ticks);
+          label = (v) => (narrow ? `${fmt((NOW - v) / 1000)}k` : fmt(NOW - v)) + (v === last ? (narrow ? ' yrs ago' : ' years ago') : '');
         } else {
           ticks = d3.ticks(x0, x1, narrow ? 4 : 8).filter((t) => t > 0 && t <= 2100);
           label = (v) => String(v);
         }
         gx.attr('transform', `translate(0,${H - M.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(label).tickSizeOuter(0));
+        // the tick with the unit keeps its number centred on the tick and lets the unit run on to the right
+        gx.selectAll('.tick text').attr('text-anchor', null).attr('x', null);
+        if (span > 3000 && ticks.length) {
+          const t = gx.selectAll('.tick').filter((v) => v === Math.max(...ticks)).select('text'), full = t.text();
+          if (t.node()) { const w = t.text(full.replace(/ (yrs|years) ago$/, '')).node().getComputedTextLength(); t.attr('text-anchor', 'start').attr('x', -w / 2).text(full); }
+        }
         gy.attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(narrow ? 5 : 7).tickFormat((v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0')).tickSizeOuter(0));
         gy.select('.domain').remove();
         zero.attr('x1', M.l).attr('x2', W - M.r).attr('y1', y(0)).attr('y2', y(0));
@@ -503,19 +514,25 @@
         const rows = narrow ? 3 : 4, rowH = 15, top = 10;
         const cand = landmarks.filter((l) => kinds.has(l.kind) && l.rank <= step.rank && l.year_start <= x1 && (l.year_end ?? l.year_start) >= x0)
           .sort((a, b) => a.rank - b.rank || a.year_start - b.year_start);
-        const occ = Array.from({ length: rows }, () => []), placed = new Map();
+        const occ = Array.from({ length: rows }, () => []), placed = new Map(), vl = [];   // vl: the lines drawn so far, each from its label's row down
         // first the full labels by rank; lines left without one get their number from the list below the chart
-        const place = (l, text) => {
+        const place = (l, text, strict) => {
           const px = x(Math.max(l.year_start, x0)), w = tw(text);
           let start = px + 3, anchor = 'start';
           if (start + w > W - 4) { start = Math.max(2, px - 3 - w); anchor = start === 2 ? 'clamp' : 'end'; }
           for (let r = 0; r < rows; r++) {
-            if (occ[r].every(([a, b]) => start + w < a || start > b)) { occ[r].push([start, start + w]); placed.set(l.id, { r, anchor, px, text }); return true; }
+            // free in its row; strict: also not crossed by the line of a label higher up, and its own line crosses no label further down
+            if (occ[r].every(([a, b]) => start + w < a || start > b)
+              && (!strict || (vl.every((v) => v.r >= r || v.px <= start || v.px >= start + w)
+                && occ.slice(r + 1).every((row) => row.every(([a, b]) => px <= a || px >= b))))) {
+              occ[r].push([start, start + w]); vl.push({ px, r }); placed.set(l.id, { r, anchor, px, text }); return true;
+            }
           }
           return false;
         };
-        const left = cand.filter((l) => !place(l, l.label));
-        left.forEach((l) => place(l, String(NUM.get(l.id))));
+        // a row where no line runs through a label is tried first; where the chart is too crowded for that, a line may cross
+        const left = cand.filter((l) => !place(l, l.label, true) && !place(l, l.label, false));
+        left.forEach((l) => place(l, String(NUM.get(l.id)), true) || place(l, String(NUM.get(l.id)), false));
         const g = gLm.selectAll('g.cce-lm').data(cand, (l) => l.id).join((en) => {
           const e = en.append('g').attr('class', 'cce-lm').attr('tabindex', 0).attr('role', 'button');
           // first rect = the period's span; the yellow band and label box light up on hover (cce.css)

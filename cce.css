@@ -85,7 +85,9 @@
 .cce .cce-timeline-sec > .cce-intro { max-width: 26rem; color: var(--muted); }
 
 /* The chart */
-.cce .cce-chart { position: relative; width: 100%; flex: 1 1 0; min-height: 240px; }
+/* Big, but not the whole screen: at most as tall as wide and at most 70% of the viewport height, so the legend
+   and the landmark switches below it stay in view and a tall window does not stretch the curve */
+.cce .cce-chart { position: relative; width: 100%; flex: 0 1 auto; aspect-ratio: 1 / 1; max-height: 70vh; min-height: 240px; }
 .cce .cce-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .cce .cce-axis text { font-family: var(--font-support); font-size: 12px; fill: var(--muted); }
 .cce .cce-axis line, .cce .cce-axis path { stroke: var(--rule); }
@@ -178,7 +180,7 @@
 @container cce (max-width: 860px) {
   .cce .story { display: block; }
   .cce .story__graphic { height: calc(100svh - var(--sticky-top)); z-index: 0; padding: 0.5rem 0 0; background: var(--paper); }
-  .cce .cce-chart { flex: none; height: 58svh; min-height: 280px; }
+  .cce .cce-chart { flex: none; aspect-ratio: auto; max-height: none; height: 58svh; min-height: 280px; }
   .cce .story__steps { position: relative; z-index: 1; margin-top: calc(var(--sticky-top) - 100svh); padding-bottom: 50svh; pointer-events: none; }
   .cce .step, .cce .step:first-child { min-height: 92svh; align-content: end; padding-bottom: 6svh; }
   .cce .step__text { pointer-events: auto; max-width: none; padding: 1rem 1.1rem; background: var(--paper);

@@ -1349,8 +1349,7 @@
       root.querySelector('#cce-stripes-leg').innerHTML = `<span>°C compared with 1850–1900:</span>${warmKey(col)}`;
     }
     root.querySelector('#cce-stripes-cap').innerHTML = `One stripe per year, global mean. Measured: ${src('obs_global', 'HadCRUT5')}; projected:
-      ${src(`proj_global_ssp245`, 'IPCC AR6 SPM.8')} (central estimate of the path chosen at the top of the page). Design after Ed Hawkins’ (University of Reading)
-      <a href="https://showyourstripes.info/">warming stripes</a> (CC BY 4.0).`;
+      ${src(`proj_global_ssp245`, 'IPCC AR6 SPM.8')} (central estimate of the path chosen at the top of the page).`;
     const bornEl = root.querySelector('#cce-born'), bornMsg = root.querySelector('#cce-born-msg');
     bornEl.min = BORN_MIN; bornEl.max = BORN_MAX;
     bornEl.addEventListener('input', () => {
